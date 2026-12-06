@@ -23,6 +23,12 @@ for (let i=0; i <SQUARE_COUNT; i++){
 
 Array.from(box.children).forEach(
 (element) =>{
+        element.addEventListener("mouseover", ()=>{
+        element.src = "orochimaru.jpg";
+    });
+    element.addEventListener("mouseout", ()=>{
+        element.src = "laughing_man.jpg";
+    });
     let dx = SPEED * (Math.random() *2-1);
     let dy = SPEED*(Math.random()*2-1);
     let x = parseInt(element.style.left);
