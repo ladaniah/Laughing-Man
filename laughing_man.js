@@ -20,20 +20,31 @@ for (let i=0; i <SQUARE_COUNT; i++){
     square.style.top = "175px";
     box.appendChild(square);
 }
+
 function randomColor(){
     let r = Math.floor(Math.random()*256);
     let g = Math.floor(Math.random()*256);
     let b = Math.floor(Math.random()*256);
     return "rgb(" + r + "," + g + "," + b + ")";
 }
+
 Array.from(box.children).forEach(
 (element) =>{
-        element.addEventListener("mouseover", ()=>{
-        element.src = "orochimaru.jpg";
+    element.addEventListener("mouseover", ()=>{
+        if (element.id == "square") {
+            element.style.backgroundColor = "green";
+        } else {
+            element.src = "orochimaru.jpg";
+        }
     });
     element.addEventListener("mouseout", ()=>{
-        element.src = "laughing_man.jpg";
+        if (element.id == "square") {
+            element.style.backgroundColor = "red";
+        } else {
+            element.src = "laughing_man.jpg";
+        }
     });
+
     let dx = SPEED * (Math.random() *2-1);
     let dy = SPEED*(Math.random()*2-1);
     let x = parseInt(element.style.left);
