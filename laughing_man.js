@@ -1,7 +1,7 @@
 const SQUARE_COUNT = 3;
 const firstSquare = document.querySelector("#square");
 const TIMER_SPEED =100;
-const SPEED = 2;
+const SPEED = 20;
 
 firstSquare.style.left = "225px";
 firstSquare.style.top= "175px";
@@ -28,6 +28,12 @@ Array.from(box.children).forEach(
     let x = parseInt(element.style.left);
     let y = parseInt(element.style.top);
     setInterval(() => {
+        if (x<= 0|| x>=430) {
+            dx *=-1;
+        }
+        if(y<=0 || y>= 330){
+            dy *=-1;
+        }
     x = x +dx;
     y= y +dy;
     element.style.left = x +"px";
