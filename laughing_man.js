@@ -20,7 +20,12 @@ for (let i=0; i <SQUARE_COUNT; i++){
     square.style.top = "175px";
     box.appendChild(square);
 }
-
+function randomColor(){
+    let r = Math.floor(Math.random()*256);
+    let g = Math.floor(Math.random()*256);
+    let b = Math.floor(Math.random()*256);
+    return "rgb(" + r + "," + g + "," + b + ")";
+}
 Array.from(box.children).forEach(
 (element) =>{
         element.addEventListener("mouseover", ()=>{
@@ -36,9 +41,11 @@ Array.from(box.children).forEach(
     setInterval(() => {
         if (x<= 0|| x>=430) {
             dx *=-1;
+            element.style.borderColor = randomColor();
         }
         if(y<=0 || y>= 330){
             dy *=-1;
+            element.style.borderColor = randomColor();
         }
     x = x +dx;
     y= y +dy;
